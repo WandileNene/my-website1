@@ -1,0 +1,194 @@
+﻿ <%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="MES_M4.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Mndeni Engineering Surveys</title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link runat="server" href="Images/MESMainLogoInvi.png" rel="shortcut icon" type="image/x-icon" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-pVn1f+... (optional integrity)" crossorigin="anonymous" />
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <%--To learn more about bundling scripts in ScriptManager see https://go.microsoft.com/fwlink/?LinkID=301884 --%>
+                <%--Framework Scripts--%>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+                <%--Site Scripts--%>
+            </Scripts>
+        </asp:ScriptManager>
+
+       <nav id="mainNavbar" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" runat="server" href="~/"><img runat="server" src="Images/MESLogo.jpeg" alt="MES Logo" /></a>
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/About">About Us</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Services">Services</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Projects">Our Projects</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Team">Our Team</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Contact">Contact Us</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Account/Login">Request a survey</a></li>
+                    </ul>
+                    <asp:LoginView runat="server" ViewStateMode="Disabled">
+                        <AnonymousTemplate>
+                            <ul class="navbar-nav navbar-right">
+                                <li><a runat="server" class="nav-link" href="~/Account/Register">Register</a></li>
+                                <li><a runat="server" class="nav-link" href="~/Account/Login">Log in</a></li>
+                            </ul>
+                        </AnonymousTemplate>
+                        <LoggedInTemplate>
+                            <ul class="navbar-nav navbar-right">
+                                <li><a runat="server" class="nav-link" href="~/Account/Manage" title="Manage your account">Hello, <%: Context.User.Identity.GetUserName()  %> !</a></li>
+                                <li>
+                                    <asp:LoginStatus runat="server" CssClass="nav-link" LogoutAction="Redirect" LogoutText="Log off" LogoutPageUrl="~/" OnLoggingOut="Unnamed_LoggingOut" />
+                                </li>
+                            </ul>
+                        </LoggedInTemplate>
+                    </asp:LoginView>
+                </div>
+            </div>
+        </nav>
+        <div class="container body-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+            <hr />
+            <footer style="margin: auto 15px auto 15px;">
+                <div class="footer-section" style="background: #2d2d2d; color: white; ">
+                    <div class="container">
+                        <div class="row">
+            
+                            <div class="col-md-4 mb-4">
+                                <h5 style="color: #0094ff; font-weight: 600; margin-bottom: 25px; font-size: 1.3rem;">   Quick Links</h5>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <ul style="list-style: none; padding-left: 20px;">
+                                            <li style="margin-bottom: 12px;"><a href="Home.aspx" style="color: #ccc; text-decoration: none; font-size: 1rem;">Home</a></li>
+                                            <li style="margin-bottom: 12px;"><a href="About.aspx" style="color: #ccc; text-decoration: none; font-size: 1rem;">About Us</a></li>
+                                            <li style="margin-bottom: 12px;"><a href="Services.aspx" style="color: #ccc; text-decoration: none; font-size: 1rem;">Services</a></li>
+                                            <li style="margin-bottom: 12px;"><a href="Projects.aspx" style="color: #ccc; text-decoration: none; font-size: 1rem;">Our Projects</a></li>
+                                            <li style="margin-bottom: 12px;"><a href="Team.aspx" style="color: #ccc; text-decoration: none; font-size: 1rem;">Our Team</a></li>
+                                            <li style="margin-bottom: 12px;"><a href="Contact.aspx" style="color: #ccc; text-decoration: none; font-size: 1rem;">Contact Us</a></li>
+                                            <li style="margin-bottom: 12px;"><a href="Account/Login.aspx" style="color: #ccc; text-decoration: none; font-size: 1rem;">Request Survey</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+            
+                            <div class="col-md-4 mb-4">
+                                <h5 style="color: #0094ff; font-weight: 600; margin-bottom: 25px; font-size: 1.3rem;">Addresses</h5>
+                                <div style="color: #ccc; font-size: 1rem; line-height: 1.7;">
+
+                                    <p style="margin-bottom: 15px;">
+                                        <strong style="font-size: 1.05rem;">KZN:</strong><br>
+                                        <a href="https://www.google.com/maps/search/?api=1&query=18+Ametis+Crescent,+Edel+Park,+Wyheld+3100" 
+                                           target="_blank" 
+                                           style="color:#ccc; text-decoration:none;">
+                                            18 Ametis Crescent, Edel Park, Wyheld, 3100
+                                        </a><br>
+
+                                        <a href="https://www.google.com/maps/search/?api=1&query=1305+Oeda+Zondi+St,+Ohlange+4309"
+                                           target="_blank"
+                                           style="color:#ccc; text-decoration:none;">
+                                            1305 Oeda Zondi St, Ohlange 4309
+                                        </a>
+                                    </p>
+
+                                    <p style="margin-bottom: 15px;">
+                                        <strong style="font-size: 1.05rem;">GP:</strong><br>
+                                        <a href="https://www.google.com/maps/search/?api=1&query=Unit+8+Barlin+Court,+08+Alpha+Road,+Germiston+NJ"
+                                           target="_blank"
+                                           style="color:#ccc; text-decoration:none;">
+                                            Unit 8 Barlin Court, 08 Alpha Road, Germiston, NJ
+                                        </a>
+                                    </p>
+
+                                    <p style="margin-bottom: 15px;">
+                                        <strong style="font-size: 1.05rem;">EC:</strong><br>
+                                        <a href="https://www.google.com/maps/search/?api=1&query=5+Jodene,+Amalinda,+East+London+5247"
+                                           target="_blank"
+                                           style="color:#ccc; text-decoration:none;">
+                                            5 Jodene, Amalinda, East London 5247
+                                        </a>
+                                    </p>
+
+                                </div>
+                            </div>
+
+
+          
+                            <div class="col-md-4 mb-4">
+                                <h5 style="color: #0094ff; font-weight: 600; margin-bottom: 25px; font-size: 1.3rem;">Contacts</h5>
+                                <div style="color: #ccc; font-size: 1rem; line-height: 1.7;">
+                                    <p style="margin-bottom: 12px;">
+                                        <strong style="font-size: 1.05rem;">Phone:</strong> +(27)31-516-0757
+                                    </p>
+                                    <p style="margin-bottom: 12px;">
+                                        <strong style="font-size: 1.05rem;">Cell:</strong> +(27)74-804-8175
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+        
+      
+                        <div class="row mt-4 pt-4" style="border-top: 1px solid #444;">
+                            <div class="col-12 text-center">
+                                <p style="color: #999; font-size: 1rem; margin: 0; font-weight: 500;">
+                                    Copyright © 2025 Mndeni Engineering Surveyors. All rights reserved
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </form>
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
+    </asp:PlaceHolder>
+    <script>
+        let lastScrollTop = 0;
+        const navbar = document.getElementById("mainNavbar");
+
+        window.addEventListener("scroll", function() {
+            const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+
+            // if scrolling down, hide navbar
+            if (currentScroll > lastScrollTop) {
+                navbar.style.top = "-80px"; // hides it (adjust px if navbar height is different)
+            } 
+            // if scrolling up or stopped, show navbar
+            else {
+                navbar.style.top = "0";
+            }
+
+            lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+        }, false);
+    </script>
+
+</body>
+</html>
